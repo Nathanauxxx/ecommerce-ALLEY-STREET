@@ -1,0 +1,126 @@
+<div class="products-page">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <div class="container">
+      <a routerLink="/">Página Inicial</a>
+      <span class="separator">/</span>
+      <span>{{ contextLabel }}</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="products-content">
+      <!-- Header -->
+      <div class="products-header">
+        <div class="header-left">
+          <h1 class="page-title">{{ contextLabel }}</h1>
+          <p class="results-count">[{{ filteredProducts.length }}]</p>
+        </div>
+        <div class="header-right">
+          <button class="filter-toggle" (click)="toggleFilters()">
+            Filtrar e Organizar
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters Sidebar -->
+      <div class="filters-sidebar" [class.active]="showFilters">
+        <div class="filters-header">
+          <h2>Filtros</h2>
+          <button class="close-filters" (click)="toggleFilters()">×</button>
+        </div>
+
+        <div class="filter-section">
+          <h3>Ordenar Por</h3>
+          <select [(ngModel)]="sortBy" (change)="onSortChange()" class="sort-select">
+            <option value="featured">Mais Relevantes</option>
+            <option value="price-low">Menor Preço</option>
+            <option value="price-high">Maior Preço</option>
+            <option value="name">Nome A-Z</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <h3>Categoria</h3>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="futebol">
+            <span>Futebol</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="originals">
+            <span>Originals</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="motorsport">
+            <span>Motorsport</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h3>Gênero</h3>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="homem">
+            <span>Homem</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="mulher">
+            <span>Mulher</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="kids">
+            <span>Kids</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h3>Faixa de Preço</h3>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="0-200">
+            <span>Até R$ 200</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="200-400">
+            <span>R$ 200 - R$ 400</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" value="400+">
+            <span>Acima de R$ 400</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h3>Cor</h3>
+          <div class="color-filters">
+            <button class="color-btn" style="background: #000;" title="Preto"></button>
+            <button class="color-btn" style="background: #fff; border: 1px solid #ddd;" title="Branco"></button>
+            <button class="color-btn" style="background: #0000ff;" title="Azul"></button>
+            <button class="color-btn" style="background: #ff0000;" title="Vermelho"></button>
+            <button class="color-btn" style="background: #00ff00;" title="Verde"></button>
+            <button class="color-btn" style="background: #ffff00;" title="Amarelo"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-main">
+        <div class="products-grid">
+          <app-product-card 
+            *ngFor="let product of filteredProducts"
+            [product]="product">
+          </app-product-card>
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" *ngIf="filteredProducts.length === 0">
+          <p>Nenhum produto encontrado em {{ contextLabel }}</p>
+          <a routerLink="/produtos" class="btn-secondary">Ver Todos os Produtos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

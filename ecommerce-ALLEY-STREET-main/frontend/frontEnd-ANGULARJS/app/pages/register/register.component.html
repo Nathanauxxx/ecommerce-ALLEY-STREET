@@ -1,0 +1,55 @@
+<div class="register-container">
+  <h2>Criar Conta</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="nome">Nome completo</label>
+      <input id="nome" type="text" formControlName="nome" required />
+      <div *ngIf="submitted && registerForm.controls['nome'].errors">
+        <small *ngIf="registerForm.controls['nome'].errors['required']">Nome é obrigatório.</small>
+        <small *ngIf="registerForm.controls['nome'].errors['minlength']">Nome deve ter pelo menos 3 caracteres.</small>
+      </div>
+    </div>
+    <div>
+      <label for="telefone">Telefone</label>
+      <input id="telefone" type="tel" formControlName="telefone" required pattern="\d{10,11}" maxlength="11" />
+      <div *ngIf="submitted && registerForm.controls['telefone'].errors">
+        <small *ngIf="registerForm.controls['telefone'].errors['required']">Telefone é obrigatório.</small>
+        <small *ngIf="registerForm.controls['telefone'].errors['pattern']">Telefone deve conter 10 ou 11 dígitos.</small>
+      </div>
+    </div>
+    <div>
+      <label for="nascimento">Data de nascimento</label>
+      <input id="nascimento" type="date" formControlName="nascimento" required />
+      <div *ngIf="submitted && registerForm.controls['nascimento'].errors">
+        <small *ngIf="registerForm.controls['nascimento'].errors['required']">Data de nascimento é obrigatória.</small>
+      </div>
+    </div>
+    <div>
+      <label for="endereco">Endereço</label>
+      <input id="endereco" type="text" formControlName="endereco" required />
+      <div *ngIf="submitted && registerForm.controls['endereco'].errors">
+        <small *ngIf="registerForm.controls['endereco'].errors['required']">Endereço é obrigatório.</small>
+        <small *ngIf="registerForm.controls['endereco'].errors['minlength']">Endereço deve ter pelo menos 5 caracteres.</small>
+      </div>
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" required />
+      <div *ngIf="submitted && registerForm.controls['email'].errors">
+        <small *ngIf="registerForm.controls['email'].errors['required']">Email é obrigatório.</small>
+        <small *ngIf="registerForm.controls['email'].errors['email']">Email inválido.</small>
+      </div>
+    </div>
+    <div>
+      <label for="password">Senha</label>
+      <input id="password" type="password" formControlName="password" required minlength="6" />
+      <div *ngIf="submitted && registerForm.controls['password'].errors">
+        <small *ngIf="registerForm.controls['password'].errors['required']">Senha é obrigatória.</small>
+        <small *ngIf="registerForm.controls['password'].errors['minlength']">Senha deve ter pelo menos 6 caracteres.</small>
+      </div>
+    </div>
+    <button type="submit">Criar Conta</button>
+  </form>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>

@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Frontend: Debug (Chrome)",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:4200",
+            "webRoot": "${workspaceFolder}/ecommerce-ALLEY-STREET-main/frontend/frontEnd-ANGULARJS",
+            "preLaunchTask": "Frontend: Start Angular (npm.cmd)"
+        },
+        {
+            "name": "Backend: Attach (Spring Boot :5005)",
+            "type": "java",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005,
+            "preLaunchTask": "Backend: Start Spring Boot (Debug :5005)"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack: Debug (Angular + Spring)",
+            "configurations": [
+                "Backend: Attach (Spring Boot :5005)",
+                "Frontend: Debug (Chrome)"
+            ],
+            "stopAll": true
+        }
+    ]
+}

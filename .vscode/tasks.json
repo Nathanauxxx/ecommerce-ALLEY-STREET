@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Frontend: Start Angular (npm.cmd)",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": [
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/ecommerce-ALLEY-STREET-main/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend: Start Spring Boot (Debug :5005)",
+      "type": "shell",
+      "command": ".\\mvnw.cmd",
+      "args": [
+        "spring-boot:run"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/ecommerce-ALLEY-STREET-main/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

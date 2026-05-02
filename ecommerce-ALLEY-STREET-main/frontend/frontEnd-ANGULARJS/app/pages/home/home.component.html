@@ -1,0 +1,121 @@
+<div class="home">
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-slider">
+      <div 
+        *ngFor="let banner of banners; let i = index" 
+        class="hero-slide"
+        [class.active]="i === currentBanner">
+        <div class="hero-content">
+          <h1 class="hero-title">{{ banner.title }}</h1>
+          <p class="hero-subtitle">{{ banner.subtitle }}</p>
+          <a [routerLink]="banner.link" class="hero-cta" (click)="banner.cta === 'VER OFERTAS' ? viewOffers() : null">{{ banner.cta }}</a>
+        </div>
+      </div>
+    </div>
+    <button class="hero-nav hero-prev" (click)="prevBanner()">‹</button>
+    <button class="hero-nav hero-next" (click)="nextBanner()">›</button>
+    <div class="hero-dots">
+      <span 
+        *ngFor="let banner of banners; let i = index"
+        class="dot"
+        [class.active]="i === currentBanner"
+        (click)="currentBanner = i"></span>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section">
+    <div class="container">
+      <h2 class="section-title">COMPRE POR CATEGORIA</h2>
+      <div class="categories-grid">
+        <a 
+          *ngFor="let category of categories"
+          [routerLink]="category.link"
+          class="category-card">
+          <div class="category-image">
+            <div class="category-placeholder">
+              <svg width="100" height="100" viewBox="0 0 100 100">
+                <rect width="100" height="100" fill="#f5f5f5"/>
+                <text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="10">{{ category.name }}</text>
+              </svg>
+            </div>
+          </div>
+          <h3 class="category-name">{{ category.name }}</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">PRODUTOS EM DESTAQUE</h2>
+        <a routerLink="/produtos" class="view-all">Ver todos →</a>
+      </div>
+      <div class="products-grid">
+        <app-product-card 
+          *ngFor="let product of featuredProducts"
+          [product]="product">
+        </app-product-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits-section">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7h-9"></path>
+            <path d="M14 17H5"></path>
+            <circle cx="17" cy="17" r="3"></circle>
+            <circle cx="7" cy="7" r="3"></circle>
+          </svg>
+          <h3>FRETE GRÁTIS</h3>
+          <p>Para membros ALLEY STREET</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <h3>DEVOLUÇÃO FÁCIL</h3>
+          <p>30 dias para devolver</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <h3>PAGAMENTO SEGURO</h3>
+          <p>Proteção total nas compras</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <h3>SUPORTE 24/7</h3>
+          <p>Atendimento sempre disponível</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-content">
+        <h2>CADASTRE-SE E GANHE 15% OFF</h2>
+        <p>Seja o primeiro a saber sobre lançamentos e ofertas exclusivas</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Digite seu e-mail" class="newsletter-input">
+          <button class="newsletter-btn">CADASTRAR</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": ["jest", "node"],
+    "module": "CommonJS",
+    "target": "ES2022"
+  },
+  "files": ["setup-jest.ts"],
+  "include": [
+    "frontEnd-ANGULARJS/**/*.spec.ts",
+    "frontEnd-ANGULARJS/**/*.d.ts",
+    "frontEnd-ANGULARJS/**/*.ts"
+  ]
+}

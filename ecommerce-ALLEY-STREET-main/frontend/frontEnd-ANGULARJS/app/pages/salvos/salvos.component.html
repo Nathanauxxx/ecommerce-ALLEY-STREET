@@ -1,0 +1,29 @@
+<div class="salvos">
+  <div class="breadcrumb">
+    <div class="container">
+      <a routerLink="/">Página Inicial</a>
+      <span class="separator">/</span>
+      <span>SALVOS</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>SALVOS</h1>
+      <p class="sub" *ngIf="items.length > 0">Você salvou {{ items.length }} item(ns).</p>
+      <p class="sub" *ngIf="items.length === 0">Você ainda não salvou nenhum item.</p>
+      <p class="sub warn" *ngIf="missingCount > 0">{{ missingCount }} item(ns) não existem mais no catálogo.</p>
+    </div>
+
+    <div class="empty" *ngIf="items.length === 0">
+      <p>Quando você clicar no coração, os itens aparecem aqui.</p>
+      <a routerLink="/produtos" class="btn">Ver produtos</a>
+    </div>
+
+    <div class="grid" *ngIf="items.length > 0">
+      <app-product-card
+        *ngFor="let p of items; trackBy: trackById"
+        [product]="p"></app-product-card>
+    </div>
+  </div>
+</div>

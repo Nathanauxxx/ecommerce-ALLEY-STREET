@@ -1,0 +1,67 @@
+.salvos {
+  min-height: calc(100vh - 200px);
+}
+
+.breadcrumb {
+  background: #f5f5f5;
+  padding: 15px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.separator {
+  color: #767677;
+  margin: 0 8px;
+}
+
+.header {
+  padding: 25px 0 10px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.sub {
+  color: #767677;
+  margin: 0 0 6px;
+}
+
+.warn {
+  color: #000;
+}
+
+.empty {
+  padding: 20px 0 40px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #000;
+  font-weight: 800;
+  cursor: pointer;
+  background: #000;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px 0 50px;
+}

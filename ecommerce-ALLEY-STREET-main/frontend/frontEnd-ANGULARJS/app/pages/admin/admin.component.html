@@ -1,0 +1,98 @@
+<main class="container admin">
+  <h1>Admin</h1>
+  <p class="muted">Cadastre, edite ou remova itens do catálogo. Os dados ficam no backend (H2 local; reiniciar não zera).</p>
+
+  <section class="card" aria-labelledby="admin-auth-title">
+    <h2 id="admin-auth-title">Acesso</h2>
+    <div class="grid">
+      <label>
+        <span>Usuário</span>
+        <input name="adminUser" [(ngModel)]="adminUser" autocomplete="username" />
+      </label>
+
+      <label>
+        <span>Senha</span>
+        <input name="adminPass" [(ngModel)]="adminPass" type="password" autocomplete="current-password" />
+      </label>
+    </div>
+    <p class="muted">Necessário para cadastrar/editar/excluir. (Padrão: admin / admin123)</p>
+  </section>
+
+  <section class="card" aria-labelledby="admin-form-title">
+    <h2 id="admin-form-title">{{ isEditing ? 'Editar item' : 'Cadastrar item' }}</h2>
+
+    <div *ngIf="errors.length" class="errors" role="alert" aria-live="polite">
+      <ul>
+        <li *ngFor="let e of errors">{{ e }}</li>
+      </ul>
+    </div>
+
+    <form (ngSubmit)="submit()" #f="ngForm">
+      <div class="grid">
+        <label>
+          <span>Nome</span>
+          <input name="name" [(ngModel)]="form.name" required />
+        </label>
+
+        <label>
+          <span>Categoria</span>
+          <input name="category" [(ngModel)]="form.category" required />
+        </label>
+
+        <label>
+          <span>Preço</span>
+          <input name="price" type="number" min="0" step="0.01" [(ngModel)]="form.price" required />
+        </label>
+
+        <label>
+          <span>Cores (opcional)</span>
+          <input name="colors" type="number" min="0" step="1" [(ngModel)]="form.colors" />
+        </label>
+
+        <label class="colspan">
+          <span>Imagem (URL ou assets/...)</span>
+          <input name="image" [(ngModel)]="form.image" required />
+        </label>
+
+        <label class="colspan">
+          <span>Descrição</span>
+          <textarea name="description" rows="3" [(ngModel)]="form.description" required></textarea>
+        </label>
+
+        <label class="colspan">
+          <span>Badge (opcional)</span>
+          <input name="badge" [(ngModel)]="form.badge" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Salvar</button>
+        <button type="button" (click)="startCreate()" *ngIf="isEditing">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="admin-list-title">
+    <h2 id="admin-list-title">Itens cadastrados ({{ products.length }})</h2>
+
+    <div class="table" role="table">
+      <div class="row head" role="row">
+        <div role="columnheader">Nome</div>
+        <div role="columnheader">Categoria</div>
+        <div role="columnheader">Preço</div>
+        <div role="columnheader">Ações</div>
+      </div>
+
+      <div class="row" role="row" *ngFor="let p of products">
+        <div role="cell">{{ p.name }}</div>
+        <div role="cell">{{ p.category }}</div>
+        <div role="cell">{{ p.price | currency:'BRL' }}</div>
+        <div role="cell" class="row-actions">
+          <button type="button" (click)="startEdit(p)">Editar</button>
+          <button type="button" (click)="remove(p)">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+

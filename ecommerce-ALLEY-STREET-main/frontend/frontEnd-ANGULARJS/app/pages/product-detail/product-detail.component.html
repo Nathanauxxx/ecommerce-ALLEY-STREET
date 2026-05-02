@@ -1,0 +1,48 @@
+<div class="product-detail">
+  <div class="breadcrumb">
+    <div class="container">
+      <a routerLink="/">Página Inicial</a>
+      <span class="separator">/</span>
+      <a routerLink="/produtos">Produtos</a>
+      <span class="separator">/</span>
+      <span *ngIf="product">{{ product.name }}</span>
+      <span *ngIf="!product">Produto</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="not-found" *ngIf="!product">
+      <h1>PRODUTO NÃO ENCONTRADO</h1>
+      <p>Esse item ainda não existe ou foi removido.</p>
+      <a routerLink="/produtos" class="btn">Voltar para produtos</a>
+    </div>
+
+    <div class="content" *ngIf="product">
+      <div class="media">
+        <img *ngIf="product.image" [src]="product.image" [alt]="product.name" />
+        <div class="image-placeholder" *ngIf="!product.image" aria-hidden="true">
+          <svg width="200" height="200" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#f5f5f5"/>
+            <text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="12">Produto</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="info">
+        <h1 class="title">{{ product.name }}</h1>
+        <p class="category">{{ product.category }}</p>
+        <p class="price">R$ {{ product.price.toFixed(2).replace('.', ',') }}</p>
+        <p class="description" *ngIf="product.description">{{ product.description }}</p>
+
+        <div class="actions">
+          <button class="primary" type="button" (click)="addToCart()">Adicionar ao carrinho</button>
+          <button class="secondary" type="button" (click)="toggleSaved()">
+            {{ isSaved ? 'Remover dos salvos' : 'Salvar' }}
+          </button>
+        </div>
+
+        <button class="back" type="button" (click)="goBack()">← Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>

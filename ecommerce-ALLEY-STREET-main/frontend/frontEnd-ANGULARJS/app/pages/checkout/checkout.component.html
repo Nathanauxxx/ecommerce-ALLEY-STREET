@@ -1,0 +1,238 @@
+<main class="container checkout">
+  <ng-container *ngIf="!submitted; else success">
+    <ng-container *ngIf="items.length; else empty">
+      <h1>Checkout</h1>
+
+      <div class="grid">
+        <form
+          #f="ngForm"
+          class="card"
+          (ngSubmit)="placeOrder(f)"
+          novalidate>
+          <h2>Dados</h2>
+
+          <p *ngIf="apiError" class="muted" role="alert">{{ apiError }}</p>
+
+          <div class="row">
+            <label>
+              <span>Nome completo</span>
+              <input
+                name="fullName"
+                [(ngModel)]="fullName"
+                required
+                minlength="3"
+                autocomplete="name" />
+            </label>
+
+            <label>
+              <span>E-mail</span>
+              <input
+                name="email"
+                [(ngModel)]="email"
+                required
+                email
+                autocomplete="email" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              <span>Telefone</span>
+              <input
+                name="phone"
+                [(ngModel)]="phone"
+                required
+                pattern="^[0-9()+\\-\\s]{8,}$"
+                autocomplete="tel" />
+            </label>
+          </div>
+
+          <h2>Endereço</h2>
+
+          <div class="row">
+            <label>
+              <span>CEP</span>
+              <input
+                name="cep"
+                [(ngModel)]="cep"
+                required
+                pattern="^[0-9]{5}-?[0-9]{3}$"
+                autocomplete="postal-code" />
+            </label>
+
+            <label>
+              <span>Estado</span>
+              <input
+                name="state"
+                [(ngModel)]="state"
+                required
+                minlength="2"
+                maxlength="2"
+                autocomplete="address-level1" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              <span>Cidade</span>
+              <input
+                name="city"
+                [(ngModel)]="city"
+                required
+                minlength="2"
+                autocomplete="address-level2" />
+            </label>
+
+            <label>
+              <span>Bairro</span>
+              <input
+                name="neighborhood"
+                [(ngModel)]="neighborhood"
+                required
+                minlength="2"
+                autocomplete="address-level3" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="wide">
+              <span>Rua</span>
+              <input
+                name="street"
+                [(ngModel)]="street"
+                required
+                minlength="2"
+                autocomplete="address-line1" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              <span>Número</span>
+              <input
+                name="number"
+                [(ngModel)]="number"
+                required
+                autocomplete="address-line2" />
+            </label>
+
+            <label>
+              <span>Complemento (opcional)</span>
+              <input
+                name="complement"
+                [(ngModel)]="complement"
+                autocomplete="address-line2" />
+            </label>
+          </div>
+
+          <h2>Pagamento</h2>
+
+          <div class="pay-methods" role="radiogroup" aria-label="Método de pagamento">
+            <label class="radio">
+              <input type="radio" name="paymentMethod" [(ngModel)]="paymentMethod" value="pix" />
+              <span>Pix</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="paymentMethod" [(ngModel)]="paymentMethod" value="card" />
+              <span>Cartão</span>
+            </label>
+          </div>
+
+          <div class="card-fields" *ngIf="isCard">
+            <div class="row">
+              <label class="wide">
+                <span>Número do cartão</span>
+                <input
+                  name="cardNumber"
+                  [(ngModel)]="cardNumber"
+                  [required]="isCard"
+                  pattern="^[0-9\\s]{13,19}$"
+                  autocomplete="cc-number" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="wide">
+                <span>Nome no cartão</span>
+                <input
+                  name="cardName"
+                  [(ngModel)]="cardName"
+                  [required]="isCard"
+                  minlength="3"
+                  autocomplete="cc-name" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                <span>Validade (MM/AA)</span>
+                <input
+                  name="cardExpiry"
+                  [(ngModel)]="cardExpiry"
+                  [required]="isCard"
+                  pattern="^(0[1-9]|1[0-2])\\/\\d{2}$"
+                  autocomplete="cc-exp" />
+              </label>
+
+              <label>
+                <span>CVV</span>
+                <input
+                  name="cardCvv"
+                  [(ngModel)]="cardCvv"
+                  [required]="isCard"
+                  pattern="^\\d{3,4}$"
+                  autocomplete="cc-csc" />
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" (click)="goToCart()">Voltar ao carrinho</button>
+            <button type="submit" class="primary" [disabled]="submitting">
+              {{ submitting ? 'Finalizando…' : 'Finalizar pedido' }}
+            </button>
+          </div>
+        </form>
+
+        <aside class="card summary">
+          <h2>Resumo</h2>
+
+          <div class="summary-item" *ngFor="let item of items">
+            <div class="name">
+              <strong>{{ item.product.name }}</strong>
+              <div class="muted">Qtd: {{ item.quantity }}</div>
+            </div>
+            <div>{{ item.lineTotal | currency:'BRL' }}</div>
+          </div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong>{{ total | currency:'BRL' }}</strong>
+          </div>
+        </aside>
+      </div>
+    </ng-container>
+
+    <ng-template #empty>
+      <h1 class="empty-title">SEU CARRINHO ESTÁ VAZIO</h1>
+      <p class="empty-sub">Adicione itens ao carrinho antes de finalizar o pedido.</p>
+      <button type="button" class="empty-btn" (click)="startShopping()">
+        Ver produtos
+        <span aria-hidden="true">→</span>
+      </button>
+    </ng-template>
+  </ng-container>
+
+  <ng-template #success>
+    <h1 class="empty-title">PEDIDO REALIZADO</h1>
+    <p class="empty-sub">
+      Seu pedido foi registrado com sucesso.
+      <span *ngIf="orderId">Pedido: <strong>{{ orderId }}</strong></span>
+      <span *ngIf="apiTotal !== null"> • Total: <strong>{{ apiTotal | currency:'BRL' }}</strong></span>
+    </p>
+    <button type="button" class="empty-btn" (click)="startShopping()">
+      Continuar comprando
+      <span aria-hidden="true">→</span>
+    </button>
+  </ng-template>
+</main>
